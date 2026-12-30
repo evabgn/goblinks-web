@@ -496,7 +496,7 @@ const openWorld = () => {
 
               <View style={styles.buttonContainer}>
                 <ThemedText font="merriweather" style={styles.hintText}>
-                  Clique pour continuer
+                  Touche pour continuer
                 </ThemedText>
               </View>
             </View>

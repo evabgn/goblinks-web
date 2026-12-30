@@ -6,13 +6,15 @@ Le jeu mobile Gob'Links, jouable sur ordinateur dans un faux téléphone à orei
 
 Le jeu prêt à l'emploi est dans `docs/`. Depuis ce dossier, lance `python3 -m http.server`, puis ouvre http://localhost:8000.
 
-Pour le mettre en ligne avec GitHub Pages : Settings, Pages, branche `main`, dossier `/docs`.
+Pour le mettre en ligne avec GitHub Pages : Settings, Pages, branche `main`, dossier `/docs`. Le site actuel utilise la branche `gh-pages`, qui contient une copie de `docs/`.
+
+Sur un vrai téléphone, le jeu s'ouvre en plein écran : on touche, on pose deux doigts et on secoue pour de vrai.
 
 ## Différences avec l'application
 
 - Pas de compte : la partie reste dans le navigateur, rien n'est envoyé en ligne.
 - Les gobelins croisés à la fin sont des exemples inventés.
-- Secouer le téléphone se fait à la souris ou avec les flèches du clavier ; poser deux doigts, en gardant le clic appuyé.
+- Sur ordinateur, secouer le téléphone se fait à la souris ou avec les flèches du clavier ; poser deux doigts, en gardant le clic appuyé.
 
 ## Modifier
 

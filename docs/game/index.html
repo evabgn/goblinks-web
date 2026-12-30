@@ -2,7 +2,8 @@
 <html lang="fr"><head><meta charset="utf-8"><title>Gob'Links, le jeu</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>html,body{height:100%;margin:0;background:#04121f}body{overflow:hidden;user-select:none;-webkit-user-select:none}
-input{outline:none}
+input{outline:none;user-select:text;-webkit-user-select:text}
+body{-webkit-touch-callout:none;touch-action:manipulation;overscroll-behavior:none}
 #root{display:flex;height:100%;flex:1}#wait{margin:auto;color:#ffeac0;font:18px Georgia,serif}img,video{-webkit-user-drag:none}</style></head>
 <body><div id="root"><p id="wait">Le gobelin se réveille…</p></div>
 <script>
@@ -23,6 +24,7 @@ input{outline:none}
   try { Object.defineProperty(navigator, "vibrate", { value: vib, configurable: true }); } catch {}
 })();
 </script>
+<script>addEventListener("contextmenu", (e) => { if (matchMedia("(pointer: coarse)").matches) e.preventDefault(); });</script>
 <script>
 // À la souris : la molette et le glisser font défiler les vêtements, comme le doigt sur un téléphone.
 (() => {
