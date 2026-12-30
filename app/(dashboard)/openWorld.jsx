@@ -388,8 +388,8 @@ const openWorld = () => {
                 <Image
                   source={Arrow}
                   style={{
-                    width: 100,
-                    height: 70,
+                    width: 66,
+                    height: 46,
                     marginTop: 2,
                     transform: [{ scaleX: -1 }],
                     opacity: isTransitioning ? 0.6 : 1,
@@ -402,8 +402,8 @@ const openWorld = () => {
                 <Image
                   source={Arrow}
                   style={{
-                    width: 100,
-                    height: 70,
+                    width: 66,
+                    height: 46,
                     marginTop: 2,
                     opacity: isTransitioning ? 0.6 : 1,
                   }}
