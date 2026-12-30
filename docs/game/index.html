@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Gob'Links, le jeu</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>html,body{height:100%;margin:0;background:#04121f}body{overflow:hidden;user-select:none;-webkit-user-select:none}
+input{outline:none}
+#root{display:flex;height:100%;flex:1}#wait{margin:auto;color:#ffeac0;font:18px Georgia,serif}img,video{-webkit-user-drag:none}</style></head>
+<body><div id="root"><p id="wait">Le gobelin se réveille…</p></div>
+<script>
+// Petit historique interne : le jeu navigue entre ses écrans sans toucher à l'adresse de la page.
+(() => {
+  const st = [{ s: null, p: "/" }]; let i = 0;
+  const url = () => new URL(st[i].p, "https://goblinks.local");
+  window.__goLoc = new Proxy({}, { get: (_, k) => { const u = url(); return typeof u[k] === "function" ? u[k].bind(u) : u[k]; } });
+  window.__goHist = {
+    get state() { return st[i].s; }, get length() { return st.length; },
+    pushState(s, _, p) { st.length = ++i; st.push({ s, p: p || "/" }); },
+    replaceState(s, _, p) { st[i] = { s, p: p || st[i].p }; },
+    go(n) { const j = Math.max(0, Math.min(st.length - 1, i + n)); if (j === i) return; i = j; setTimeout(() => dispatchEvent(new PopStateEvent("popstate", { state: st[i].s }))); },
+  };
+  window.__framed = window.name === "telephone";
+  window.__battery = 0.7;
+  const vib = (p) => { parent.postMessage({ gob: 1, type: "buzz", on: !(p === 0 || (Array.isArray(p) && !p.length)), loop: Array.isArray(p) }, "*"); return true; };
+  try { Object.defineProperty(navigator, "vibrate", { value: vib, configurable: true }); } catch {}
+})();
+</script>
+<script>
+// À la souris : la molette et le glisser font défiler les vêtements, comme le doigt sur un téléphone.
+(() => {
+  const strip = (e) => { for (let n = e.target; n && n !== document; n = n.parentNode) if (n.scrollWidth > n.clientWidth + 4 && /auto|scroll/.test(getComputedStyle(n).overflowX)) return n; };
+  let el, x0, l0, moved;
+  addEventListener("wheel", (e) => { const s = strip(e); if (s && !e.deltaX) s.scrollLeft += e.deltaY; }, { passive: true });
+  addEventListener("pointerdown", (e) => { moved = false; el = e.pointerType === "mouse" ? strip(e) : null; if (el) { x0 = e.clientX; l0 = el.scrollLeft; } }, true);
+  addEventListener("pointermove", (e) => { if (!el || !e.buttons) return; const d = e.clientX - x0; if (Math.abs(d) > 6) moved = true; if (moved) el.scrollLeft = l0 - d; }, true);
+  addEventListener("pointerup", () => { el = null; }, true);
+  addEventListener("click", (e) => { if (moved) { e.stopPropagation(); e.preventDefault(); moved = false; } }, true);
+})();
+</script>
+<script src="jeu.js" defer></script></body></html>

@@ -1,0 +1,49 @@
+{
+ "expo": {
+  "name": "Gob'Links",
+  "scheme": "gobelink",
+  "slug": "gobelink",
+  "icon": "./assets/iconroot.png",
+  "version": "1.0.0",
+  "orientation": "portrait",
+  "userInterfaceStyle": "automatic",
+  "newArchEnabled": true,
+  "android": {
+   "adaptiveIcon": {},
+   "edgeToEdgeEnabled": true,
+   "predictiveBackGestureEnabled": false,
+   "softwareKeyboardLayoutMode": "resize",
+   "package": "com.dainay.gobelink"
+  },
+  "web": {
+   "output": "single",
+   "bundler": "metro"
+  },
+  "plugins": [
+   "expo-router",
+   [
+    "expo-splash-screen",
+    {
+     "imageWidth": 200,
+     "resizeMode": "contain",
+     "backgroundColor": "#001a4d",
+     "image": "./logo.png"
+    }
+   ],
+   "expo-asset",
+   "expo-video",
+   "expo-audio"
+  ],
+  "experiments": {
+   "typedRoutes": true,
+   "reactCompiler": true,
+   "baseUrl": "/GOBBASE"
+  },
+  "extra": {
+   "router": {},
+   "eas": {
+    "projectId": "e60d0d6b-65e2-4596-90f2-523d0071f474"
+   }
+  }
+ }
+}

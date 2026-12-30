@@ -1,0 +1,53 @@
+import { ImageBackground, Pressable, StyleSheet, Text } from "react-native";
+import { Colors } from "../../constants/Colors";
+import { playSfx } from "../../src/lib/sounds";
+
+export default function GreenButton({
+  title,
+  onPress,
+  width = "50%",
+  style,
+  textStyle,
+}) {
+  return (
+    <Pressable
+      onPress={() => {
+        playSfx("button");
+        onPress && onPress();
+      }}
+      style={[styles.button, { width }, style]}
+    >
+      <ImageBackground
+        source={require("../../assets/ui/buttons/green-button.webp")}
+        style={styles.buttonImage}
+        resizeMode="contain"
+      >
+        <Text style={[styles.buttonText, textStyle]}>{title}</Text>
+      </ImageBackground>
+    </Pressable>
+  );
+}
+
+const styles = StyleSheet.create({
+  button: {
+    height: 80,
+    marginBottom: 12,
+  },
+  buttonImage: {
+    width: "100%",
+    height: "100%",
+    justifyContent: "center",
+    alignItems: "center",
+  },
+  buttonText: {
+    color: "#ffffff",
+    fontSize: 16,
+    fontWeight: "600",
+    textAlign: "center",
+    letterSpacing: 0.5,
+    fontFamily: "Merriweather",
+    // textShadowColor: '#000',
+    // textShadowOffset: { width: 1, height: 1 },
+    // textShadowRadius: 2,
+  },
+});

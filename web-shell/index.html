@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Gob'Links</title>
+<meta name="claude:search" content="Gob'Links, jeu mobile jouable sur ordinateur dans un faux téléphone à oreilles de gobelin. On regarde l'intro, on habille un gobelin en 3D, on découvre sa guilde, puis on secoue le téléphone à la souris pour choisir sa danse. Configurateur d'avatar, projet étudiant de Gobelins.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;700&family=Titan+One&display=swap">
+<style>
+body{color-scheme:dark;margin:0;height:100dvh;overflow:hidden;background:#050b08;color:#e6f2d8;font:500 16px/1.45 Figtree,system-ui,sans-serif}
+*{box-sizing:border-box}
+#hills{position:fixed;inset:auto 0 0;width:100%;height:40vh}
+#side{position:fixed;z-index:3;left:28px;top:50%;translate:0 -50%;width:210px}
+#hint.go{color:#ff9a45;font-weight:700;font-size:19px}
+button{font:700 15px Figtree,sans-serif;min-height:44px;padding:0 18px;border-radius:22px;border:1.5px solid #6f8a5c;background:#050b08;color:inherit;cursor:pointer;margin-top:20px}
+button:hover{background:#e6f2d8;color:#0b160d}button:focus-visible{outline:3px solid #ff9a45;outline-offset:3px}
+#fit{position:fixed;left:calc(50% - 207px);top:calc(50% - 434px);width:414px;height:868px}
+#phone{position:absolute;inset:0;will-change:transform}
+#body{position:absolute;inset:0;background:#0d120b;border-radius:62px;box-shadow:inset 0 0 0 3px #46543b,0 0 110px 10px rgba(143,208,26,.13)}
+iframe{position:absolute;left:12px;top:12px;width:390px;height:844px;border:0;border-radius:50px;background:#04121f}
+#bar{position:absolute;left:12px;top:12px;width:390px;height:48px;color:#fff;font:700 15px Figtree;display:flex;justify-content:space-between;align-items:center;padding:0 30px 0 38px;pointer-events:none;text-shadow:0 1px 3px #000}
+#bar i{position:absolute;left:50%;top:11px;width:104px;height:28px;margin-left:-52px;border-radius:14px;background:#000}
+.ear{position:absolute;top:78px;width:138px;z-index:-1}.ear.l{right:calc(100% - 22px)}.ear.r{left:calc(100% - 22px);transform:scaleX(-1)}
+#cover{position:fixed;inset:0;z-index:9;cursor:grabbing;touch-action:none;display:none}
+@keyframes buzz{25%{translate:-3px 1px}75%{translate:3px -1px}}
+#fit.buzz{animation:buzz .09s linear infinite}
+@media(max-width:700px){#side{left:12px;right:12px;top:auto;bottom:10px;translate:none;width:auto;display:flex;gap:12px;align-items:center;font-size:14px}#hint{flex:1}button{margin:0;flex:none}#hint.go{font-size:16px}}
+@media(max-width:480px){#hills,#body,#bar,.ear{display:none}#fit{left:0;top:0;width:100vw;height:100dvh;scale:1!important}iframe{inset:0;width:100%;height:100%;border-radius:0}
+#side{display:none}#side.shake{display:block;z-index:10;bottom:auto;top:16px;text-align:center;text-shadow:0 1px 4px #000}#side.shake button{display:none}}
+@media(prefers-reduced-motion:reduce){#fit.buzz{animation:none}}
+</style></head><body>
+<svg id="hills" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path fill="#0a1710" d="M0 16Q18 2 38 12T74 8T100 14V40H0Z"/><path fill="#08120c" d="M0 28Q22 14 48 25T100 20V40H0Z"/><path fill="#060d09" d="M0 34Q30 25 60 33T100 30V40H0Z"/></svg>
+<div id="side"><div id="hint" role="status">Écris ton prénom dans le téléphone, puis clique sur Jouer.</div>
+<button id="again">Recommencer à zéro</button></div>
+<div id="fit"><div id="phone">
+<svg class="ear l" viewBox="0 0 200 170" aria-hidden="true"><path d="M196 30Q90 6 6 20Q50 120 196 150Z" fill="#5f9416" stroke="#10160c" stroke-width="8" stroke-linejoin="round"/><path d="M190 58Q110 34 48 40Q90 100 190 122Z" fill="#93492b"/></svg>
+<svg class="ear r" viewBox="0 0 200 170" aria-hidden="true"><path d="M196 30Q90 6 6 20Q50 120 196 150Z" fill="#5f9416" stroke="#10160c" stroke-width="8" stroke-linejoin="round"/><path d="M190 58Q110 34 48 40Q90 100 190 122Z" fill="#93492b"/></svg>
+<div id="body"></div><iframe id="game" title="Le jeu Gob'Links" allow="autoplay"></iframe>
+<div id="bar" aria-hidden="true"><span id="clock"></span><i></i><span>70 %</span></div>
+</div></div>
+<div id="cover"></div>
+<script>{
+const $=i=>document.getElementById(i),fit=$('fit'),phone=$('phone'),game=$('game'),cover=$('cover'),hint=$('hint');
+const small=innerWidth<=480;game.name=small?'plein':'telephone';game.src='game/index.html';
+// Le téléphone prend toute la hauteur ; le texte de gauche lui laisse la place.
+const size=()=>{const w=innerWidth,row=w<=700;fit.style.scale=small?1:Math.min((innerHeight-(row?90:16))/868,(w-(row?16:500))/414,1.5);fit.style.translate=small?'':row?'0 -37px':w<1000?(1000-w)/4+'px 0':''};
+addEventListener('resize',size);size();
+const tick=()=>{const d=new Date;$('clock').textContent=d.getHours()+':'+String(d.getMinutes()).padStart(2,'0')};tick();setInterval(tick,1e4);
+let shaking=false,sx=null,sy=0,tx=0,ty=0,x=0,y=0,px=0,py=0,vx=0,vy=0,idle;
+const say=(t,go)=>{hint.textContent=t;hint.classList.toggle('go',!!go)};
+const hints={'/':"Écris ton prénom dans le téléphone, puis clique sur Jouer.",'/intro':"Pour éveiller l'étincelle, garde le clic appuyé. Les flèches en haut à droite passent l'intro.",'/Scene':"Choisis une tenue, un chapeau, une pose. Fais glisser les vêtements pour tous les voir, et clique sur ton gobelin.",'/AnimationChoice':"Prépare ta souris : après « En scène ! », tu as cinq secondes pour secouer le téléphone.",'/openWorld':"Passe d'un gobelin à l'autre avec les flèches, et clique dessus. Insiste un peu…",'/profile':"Clique sur ton gobelin pour le voir danser."};
+const shake=on=>{shaking=on;cover.style.display=on?'block':'none';$('side').classList.toggle('shake',on);
+ if(on){sx=null;say(matchMedia('(pointer:coarse)').matches?"Frotte l'écran dans tous les sens !":"Bouge la souris ! Doucement ou très fort, ta danse en dépend. Au clavier : tapote les flèches.",1)}
+ else{tx=ty=0;say("Voilà la danse de ton gobelin. Si elle te plaît, garde-la.")}};
+cover.addEventListener('pointermove',e=>{if(sx===null){sx=e.clientX;sy=e.clientY}tx=e.clientX-sx;ty=e.clientY-sy;const m=Math.hypot(tx,ty),M=small?60:260;if(m>M){tx*=M/m;ty*=M/m}});
+addEventListener('keydown',e=>{const k={ArrowLeft:[-90,0],ArrowRight:[90,0],ArrowUp:[0,-90],ArrowDown:[0,90]}[e.key];if(shaking&&k){e.preventDefault();[tx,ty]=k;clearTimeout(idle);idle=setTimeout(()=>tx=ty=0,120)}});
+const move=()=>{x+=(tx-x)*.45;y+=(ty-y)*.45;phone.style.transform=Math.abs(x)+Math.abs(y)<.2?'':`translate(${x}px,${y}px) rotate(${x/16}deg)`;requestAnimationFrame(move)};move();
+// Accélération du téléphone, en g, envoyée au jeu à la place du vrai capteur
+setInterval(()=>{if(!shaking)return;const nx=(x-px)/.05,ny=(y-py)/.05,ax=(nx-vx)/.05/9000,ay=(ny-vy)/.05/9000;px=x;py=y;vx=nx;vy=ny;game.contentWindow.postMessage({gobAccel:{x:ax,y:1+ay,z:0}},'*')},50);
+let bz;addEventListener('message',e=>{const d=e.data;if(e.source!==game.contentWindow||!d?.gob)return;
+ if(d.type==='shake')shake(d.on);
+ if(d.type==='buzz'){clearTimeout(bz);fit.classList.toggle('buzz',d.on);if(d.on)bz=setTimeout(()=>fit.classList.remove('buzz'),d.loop?3500:200)}
+ if(d.type==='screen'&&hints[d.path])say(hints[d.path])});
+$('again').onclick=()=>{try{for(const k of Object.keys(localStorage))if(k.startsWith('gob:'))localStorage.removeItem(k)}catch{}shake(false);say(hints['/']);game.src='game/index.html?'+Date.now()};
+}</script></body></html>
